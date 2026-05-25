@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pantalla de acceso para baluteLite." />
+    <title>baluteLite | Acceso</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="site-nav public-nav login-nav" aria-label="Principal">
+          <a class="brand" href="index.html">baluteLite</a>
+          <div class="nav-links">
+            <a href="index.html">Inicio</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-page">
+      <div class="container auth-layout">
+        <section class="auth-intro">
+          <p class="eyebrow">Acceso al sistema</p>
+          <h1>Ingresa o crea tu cuenta</h1>
+          <p>
+            Esta vista permite registrar usuarios e iniciar sesion con Firebase
+            Authentication. El flujo se mantiene simple y adecuado para una
+            defensa academica.
+          </p>
+          <div class="card auth-note">
+            <h2>Acceso personal</h2>
+            <p>
+              Cada usuario visualiza solo sus propios datos financieros y su balance.
+            </p>
+          </div>
+        </section>
+
+        <section class="card auth-card" aria-labelledby="login-title">
+          <h2 id="login-title">Formulario de acceso</h2>
+          <form id="login-form" class="form-stack">
+            <div class="field">
+              <label for="email">Correo electronico</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="usuario@correo.com"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="password">Contrasena</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Minimo 6 caracteres"
+                required
+              />
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="button primary">Iniciar sesion</button>
+              <button type="button" class="button secondary" id="register-button">
+                Crear cuenta
+              </button>
+            </div>
+
+            <p id="auth-message" class="feedback-message" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+  </body>
+</html>

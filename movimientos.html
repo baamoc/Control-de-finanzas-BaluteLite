@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gestión de movimientos financieros en baluteLite."
+    />
+    <title>baluteLite | Movimientos</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="site-nav private-nav" aria-label="Principal">
+          <a class="brand" href="index.html">baluteLite</a>
+          <div class="private-nav-right">
+            <div class="nav-links private-links">
+              <a href="dashboard.html">Dashboard</a>
+              <a href="movimientos.html" aria-current="page">Movimientos</a>
+            </div>
+            <button
+              type="button"
+              class="button secondary nav-button logout-chip"
+              id="logout-button"
+            >
+              Salir
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dashboard-page">
+      <div class="container">
+        <section class="page-heading compact">
+          <p class="eyebrow">Movimientos</p>
+          <h1>Gestión de movimientos</h1>
+          <p id="session-message" class="feedback-message" aria-live="polite"></p>
+        </section>
+
+        <section class="content-grid">
+          <article class="card">
+            <h2>Nuevo movimiento</h2>
+            <form id="movement-form" class="form-stack">
+              <div class="field">
+                <label for="type">Tipo</label>
+                <select id="type" name="type">
+                  <option value="income">Ingreso</option>
+                  <option value="expense">Gasto</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="category">Categoría</label>
+                <select id="category" name="category">
+                  <option value="">Selecciona una categoría</option>
+                </select>
+                <div class="inline-form category-adder">
+                  <input
+                    id="new-category"
+                    name="new-category"
+                    type="text"
+                    placeholder="Nueva categoría"
+                  />
+                  <input
+                    id="new-category-group"
+                    name="new-category-group"
+                    type="text"
+                    placeholder="Ej: Comida, Facturas, Transporte"
+                  />
+                  <button type="button" class="button secondary inline-button" id="add-category-button">
+                    Agregar categoría
+                  </button>
+                </div>
+                <p id="category-message" class="feedback-message" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="amount">Monto</label>
+                <input
+                  id="amount"
+                  name="amount"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                />
+              </div>
+
+              <div class="field">
+                <label for="date">Fecha</label>
+                <input id="date" name="date" type="date" />
+              </div>
+
+              <button type="submit" class="button primary" id="submit-button">
+                Guardar movimiento
+              </button>
+
+              <p id="form-message" class="feedback-message" aria-live="polite"></p>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Listado de movimientos</h2>
+            <form class="filter-bar" aria-label="Filtros básicos">
+              <label class="sr-only" for="filter-type">Filtrar por tipo</label>
+              <select id="filter-type" name="filter-type">
+                <option value="">Todos los tipos</option>
+                <option value="income">Ingresos</option>
+                <option value="expense">Gastos</option>
+              </select>
+
+              <label class="sr-only" for="filter-category">
+                Filtrar por categoría
+              </label>
+              <input
+                id="filter-category"
+                name="filter-category"
+                type="text"
+                placeholder="Categoría"
+              />
+            </form>
+
+            <div class="actions">
+              <button type="button" class="button secondary" id="clear-filters-button">
+                Limpiar filtros
+              </button>
+              <button type="button" class="button secondary" id="clear-data-button">
+                Borrar datos de prueba
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <caption class="sr-only">
+                  Lista de movimientos financieros
+                </caption>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Tipo</th>
+                    <th>Categoría</th>
+                    <th>Monto</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="movements-table-body">
+                  <tr>
+                    <td colspan="5">Todavía no hay movimientos registrados.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="js/guards.js"></script>
+    <script type="module" src="js/movimientos.js"></script>
+  </body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard financiero de baluteLite." />
+    <title>baluteLite | Dashboard</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <nav class="site-nav private-nav" aria-label="Principal">
+          <a class="brand" href="index.html">baluteLite</a>
+          <div class="private-nav-right">
+            <div class="nav-links private-links">
+              <a href="dashboard.html" aria-current="page">Dashboard</a>
+              <a href="movimientos.html">Movimientos</a>
+            </div>
+            <button
+              type="button"
+              class="button secondary nav-button logout-chip"
+              id="logout-button"
+            >
+              Salir
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dashboard-page">
+      <div class="container">
+        <section class="page-heading">
+          <p class="eyebrow">Resumen general</p>
+          <h1>Dashboard financiero</h1>
+          <p>
+            Esta vista mostrará los principales indicadores del usuario una vez
+            que la lógica y la base de datos estén conectadas.
+          </p>
+          <p id="session-message" class="feedback-message" aria-live="polite"></p>
+          <p id="dashboard-message" class="feedback-message" aria-live="polite"></p>
+        </section>
+
+        <section class="stats-grid" aria-label="Resumen financiero">
+          <article class="stat-card income">
+            <h2>Ingresos</h2>
+            <p class="amount" id="total-income">Bs 0.00</p>
+            <p>Total acumulado registrado.</p>
+          </article>
+
+          <article class="stat-card expense">
+            <h2>Gastos</h2>
+            <p class="amount" id="total-expense">Bs 0.00</p>
+            <p>Total acumulado de egresos.</p>
+          </article>
+
+          <article class="stat-card balance">
+            <h2>Balance</h2>
+            <p class="amount" id="total-balance">Bs 0.00</p>
+            <p>Diferencia entre ingresos y gastos.</p>
+          </article>
+        </section>
+
+        <section class="info-grid" aria-label="Informacion del sistema">
+          <article class="card info-card" aria-labelledby="status-title">
+            <h2 id="status-title">Estado del sistema</h2>
+            <p>
+              El dashboard resume ingresos, gastos y balance a partir de los
+              movimientos registrados por el usuario autenticado.
+            </p>
+          </article>
+
+          <article class="card info-card" aria-labelledby="usage-title">
+            <h2 id="usage-title">Cómo usar baluteLite</h2>
+            <p>
+              Tus datos se guardan por usuario en Cloud Firestore.
+            </p>
+            <p>Registra movimientos para mantener actualizado tu balance.</p>
+          </article>
+        </section>
+
+        <section class="reports-section" aria-labelledby="reports-title">
+          <div class="section-heading">
+            <p class="eyebrow">Resumen visual</p>
+            <h2 id="reports-title">Reportes básicos</h2>
+          </div>
+
+          <div class="reports-grid">
+            <article class="card report-card" aria-labelledby="recent-movements-title">
+              <h3 id="recent-movements-title">Movimientos recientes</h3>
+              <div id="recent-movements-content">
+                <p>Aún no hay movimientos registrados.</p>
+              </div>
+            </article>
+
+            <article class="card report-card" aria-labelledby="expense-categories-title">
+              <h3 id="expense-categories-title">Gastos por categoría</h3>
+              <div id="expense-categories-content">
+                <p>Aún no hay gastos registrados.</p>
+              </div>
+            </article>
+
+            <article class="card report-card comparison-card" aria-labelledby="comparison-title">
+              <h3 id="comparison-title">Comparación ingresos vs gastos</h3>
+              <div id="comparison-content">
+                <p>Registra movimientos para ver la comparación.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="stats-section" aria-labelledby="stats-title">
+          <div class="section-heading">
+            <p class="eyebrow">Análisis rápido</p>
+            <h2 id="stats-title">Estadísticas básicas</h2>
+          </div>
+
+          <div class="card stats-panel">
+            <div class="stats-controls">
+              <div class="period-filter" aria-label="Filtro por período">
+                <button type="button" class="period-chip is-active" data-period="all">Todo</button>
+                <button type="button" class="period-chip" data-period="year">Año</button>
+                <button type="button" class="period-chip" data-period="month">Mes</button>
+                <button type="button" class="period-chip" data-period="week">Semana</button>
+                <button type="button" class="period-chip" data-period="day">Día</button>
+              </div>
+
+              <div class="stats-category-filter">
+                <label for="stats-category">Categoría</label>
+                <select id="stats-category" name="stats-category">
+                  <option value="">Todas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="stats-summary-grid">
+              <article class="mini-stat-card income">
+                <h3>Total ingresos</h3>
+                <p class="mini-stat-amount" id="stats-total-income">Bs 0.00</p>
+              </article>
+
+              <article class="mini-stat-card expense">
+                <h3>Total gastos</h3>
+                <p class="mini-stat-amount" id="stats-total-expense">Bs 0.00</p>
+              </article>
+
+              <article class="mini-stat-card balance">
+                <h3>Balance del período</h3>
+                <p class="mini-stat-amount" id="stats-total-balance">Bs 0.00</p>
+              </article>
+            </div>
+
+            <div id="stats-empty-state" class="empty-state stats-empty" hidden>
+              No hay movimientos para este período.
+            </div>
+
+            <div class="stats-table-wrapper">
+              <table class="stats-table">
+                <thead>
+                  <tr>
+                    <th>Categoría</th>
+                    <th>Ingresos</th>
+                    <th>Gastos</th>
+                    <th>Neto</th>
+                  </tr>
+                </thead>
+                <tbody id="stats-table-body">
+                  <tr>
+                    <td colspan="4">No hay movimientos para este período.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="js/guards.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+  </body>
+</html>
